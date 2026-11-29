@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Shop  Fresh & Fast Delivery</title>
+ 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+ 
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+ 
+    :root {
+        --primary: #059669;
+        --primary-dark: #047857;
+        --primary-light: #ecfdf5;
+        --dark: #0f172a;
+        --text: #1e293b;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --white: #ffffff;
+        --bg: #f8fafc;
+        --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+        --shadow: 0 10px 30px -5px rgba(0,0,0,0.07);
+        --shadow-lg: 0 25px 50px -12px rgba(0,0,0,0.1);
+        --radius: 16px;
+        --radius-sm: 12px;
+    }
+ 
+    body {
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+        transition: background 0.4s ease, color 0.4s ease;
+    }
+ 
+    body.dark {
+        --bg: #0f172a;
+        --text: #e2e8f0;
+        --dark: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --white: #1e293b;
+        background: #0f172a;
+    }
+ 
+    .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+ 
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+ 
+   
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+ 
+    @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+ 
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+ 
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.25); }
+    }
+ 
+    @keyframes glow {
+        0%, 100% { box-shadow: 0 0 8px rgba(5, 150, 105, 0.3); }
+        50% { box-shadow: 0 0 20px rgba(5, 150, 105, 0.6); }
+    }
+ 
+    @keyframes rotatePlus {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+ 
+    @keyframes cartBounce {
+        0%, 100% { transform: scale(1); }
+        30% { transform: scale(1.25); }
+        60% { transform: scale(0.95); }
+    }
+ 
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+ 
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+ 
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+ 
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 28px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        position: relative;
+        overflow: hidden;
+    }
+ 
+    .btn::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: -100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+ 
+    .btn:hover::after { left: 100%; }
+ 
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+    }
+ 
+    .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(5, 150, 105, 0.4);
+    }
+ 
+    .btn-outline {
+        border: 1.5px solid var(--primary);
+        color: var(--primary);
+        background: transparent;
+    }
+ 
+    .btn-outline:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-2px);
+    }
+ 
+   
+    header {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        padding: 14px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+        transition: all 0.4s ease;
+        animation: fadeIn 0.6s ease;
+    }
+ 
+    body.dark header {
+        background: rgba(15, 23, 42, 0.92);
+        border-bottom: 1px solid #1e293b;
+    }
+ 
+    .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+ 
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--dark);
+        letter-spacing: -0.5px;
+        transition: transform 0.3s;
+    }
+ 
+    .logo:hover { transform: scale(1.03); }
+    .logo i { color: var(--primary); font-size: 24px; transition: transform 0.4s; }
+    .logo:hover i { transform: rotate(-12deg) scale(1.1); }
+ 
+    .search-bar {
+        display: flex;
+        align-items: center;
+        background: #f1f5f9;
+        border-radius: 50px;
+        padding: 11px 20px;
+        width: 380px;
+        transition: all 0.35s ease;
+        border: 1.5px solid transparent;
+        position: relative;
+    }
+ 
+    body.dark .search-bar { background: #1e293b; }
+ 
+    .search-bar:focus-within {
+        background: white;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
+        transform: scale(1.02);
+    }
+ 
+    body.dark .search-bar:focus-within { background: #0f172a; }
+ 
+    .search-bar i { color: var(--muted); margin-right: 10px; font-size: 15px; }
+ 
+    .search-bar input {
+        border: none;
+        background: transparent;
+        outline: none;
+        width: 100%;
+        font-size: 14px;
+        color: var(--text);
+    }
+ 
+    .search-results {
+        position: absolute;
+        top: 110%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+        max-height: 320px;
+        overflow-y: auto;
+        z-index: 2000;
+        display: none;
+        border: 1px solid var(--border);
+    }
+ 
+    body.dark .search-results { background: #1e293b; }
+ 
+    .search-result-item {
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: background 0.2s;
+        border-bottom: 1px solid var(--border);
+    }
+ 
+    .search-result-item:hover { background: var(--primary-light); }
+    body.dark .search-result-item:hover { background: #064e3b; }
+ 
+    .search-result-item img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+ 
+    .search-result-item span { font-size: 14px; font-weight: 600; }
+ 
+    .auth-buttons {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+ 
+    .cart-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+ 
+    body.dark .cart-btn { background: #1e293b; }
+ 
+    .cart-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: scale(1.08);
+    }
+ 
+    .cart-btn.bounce { animation: cartBounce 0.5s ease; }
+ 
+    .cart-count {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: var(--primary);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+ 
+    .theme-toggle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.35s;
+    }
+ 
+    body.dark .theme-toggle {
+        background: #1e293b;
+        color: #fbbf24;
+    }
+ 
+    .theme-toggle:hover { transform: rotate(20deg) scale(1.1); }
+ 
+    
+    .hero-section {
+        background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 45%, #ffffff 100%);
+        padding: 60px 0 90px;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.4s;
+    }
+ 
+    body.dark .hero-section {
+        background: linear-gradient(135deg, #064e3b 0%, #0f172a 60%, #0f172a 100%);
+    }
+ 
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        width: 520px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(5,150,105,0.09) 0%, transparent 70%);
+        top: -120px;
+        right: -100px;
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+    }
+ 
+    .hero-container {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 50px;
+        position: relative;
+        z-index: 1;
+    }
+ 
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 22px;
+        box-shadow: var(--shadow-sm);
+        animation: fadeInUp 0.8s ease 0.2s both;
+    }
+ 
+    body.dark .hero-badge { background: #1e293b; }
+ 
+    .hero-content h1 {
+        font-size: 48px;
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+        margin-bottom: 18px;
+        color: var(--dark);
+        animation: fadeInUp 0.8s ease 0.35s both;
+    }
+ 
+    .hero-content h1 span { color: var(--primary); }
+ 
+    .hero-content p {
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 34px;
+        max-width: 520px;
+        animation: fadeInUp 0.8s ease 0.5s both;
+    }
+ 
+    .hero-content .btn { animation: fadeInUp 0.8s ease 0.65s both; }
+ 
+    .hero-image-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        animation: scaleIn 1s ease 0.3s both;
+    }
+ 
+    .hero-circle {
+        width: 440px;
+        height: 440px;
+        border-radius: 50%;
+        background: white;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 6px solid var(--primary-light);
+        transition: transform 0.5s;
+    }
+ 
+    body.dark .hero-circle {
+        background: #1e293b;
+        border-color: #064e3b;
+    }
+ 
+    .hero-circle:hover { transform: scale(1.03); }
+ 
+    .hero-circle img {
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        object-fit: cover;
+        transition: transform 0.6s;
+    }
+ 
+    .hero-circle:hover img { transform: scale(1.05); }
+ 
+    .floating-tag {
+        position: absolute;
+        background: white;
+        padding: 10px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        animation: float 4s ease-in-out infinite;
+        transition: transform 0.3s;
+    }
+ 
+    body.dark .floating-tag {
+        background: #1e293b;
+        color: #e2e8f0;
+    }
+ 
+    .floating-tag:hover { transform: scale(1.08); }
+ 
+    .tag-1 { top: 30px; right: -20px; animation-delay: 0s; }
+    .tag-2 { bottom: 50px; left: -30px; animation-delay: 1.2s; }
+    .tag-3 { bottom: 10px; right: 30px; animation-delay: 2.4s; }
+ 
+    
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+    }
+ 
+    .section-title {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        color: var(--dark);
+    }
+ 
+    .slider-controls {
+        display: flex;
+        gap: 8px;
+    }
+ 
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        color: var(--muted);
+    }
+ 
+    body.dark .slider-btn { background: #1e293b; }
+ 
+    .slider-btn:hover,
+    .slider-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: scale(1.1);
+    }
+ 
+    /* Categories */
+    .category-slider-wrapper {
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 70px;
+    }
+ 
+    .category-track {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+ 
+    .category-page {
+        min-width: 100%;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+    }
+ 
+    .category-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px 16px;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+ 
+    body.dark .category-card { background: #1e293b; }
+ 
+    .category-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: var(--shadow);
+        border-color: transparent;
+    }
+ 
+    .category-card img {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        margin-bottom: 14px;
+        transition: transform 0.4s ease;
+    }
+ 
+    .category-card:hover img {
+        transform: scale(1.15) rotate(3deg);
+    }
+ 
+    .category-card h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--dark);
+    }
+ 
+    .promo-banner {
+        background: linear-gradient(120deg, #ecfdf5, #d1fae5);
+        border-radius: 24px;
+        padding: 50px 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 70px;
+        position: relative;
+        overflow: hidden;
+    }
+ 
+    body.dark .promo-banner {
+        background: linear-gradient(120deg, #064e3b, #065f46);
+    }
+ 
+    .promo-banner::after {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: rgba(255,255,255,0.45);
+        border-radius: 50%;
+        right: -80px;
+        bottom: -80px;
+    }
+ 
+    .promo-text h3 {
+        color: var(--primary);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+ 
+    .promo-text h2 {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: -0.6px;
+        color: var(--dark);
+    }
+ 
+    .promo-text p {
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 420px;
+        margin-bottom: 28px;
+        line-height: 1.6;
+    }
+ 
+    .promo-banner img {
+        width: 360px;
+        height: 220px;
+        object-fit: contain;
+        position: relative;
+        z-index: 1;
+    }
+ 
+   
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+        margin-bottom: 70px;
+    }
+ 
+    .product-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+    }
+ 
+    body.dark .product-card { background: #1e293b; }
+ 
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.12);
+        border-color: transparent;
+    }
+ 
+    .badge-discount {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: var(--primary);
+        color: white;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: 700;
+        z-index: 2;
+        animation: glow 2.5s ease-in-out infinite;
+    }
+ 
+    .product-card img {
+        width: 100%;
+        height: 140px;
+        object-fit: contain;
+        margin: 12px 0 8px;
+        transition: transform 0.5s ease;
+    }
+ 
+    .product-card:hover img { transform: scale(1.1); }
+ 
+    .product-cat {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+    }
+ 
+    .product-title {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 4px 0 2px;
+        color: var(--dark);
+    }
+ 
+    .product-unit {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 14px;
+    }
+ 
+    .product-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+ 
+    .price {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--dark);
+    }
+ 
+    .btn-add {
+        border: 1.5px solid var(--primary);
+        color: var(--primary);
+        background: transparent;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+ 
+    .btn-add:hover {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.05);
+    }
+ 
+    .btn-add.rotating i {
+        animation: rotatePlus 0.6s ease;
+    }
+ 
+    
+    .discount-section {
+        display: grid;
+        grid-template-columns: 0.9fr 1.2fr 0.9fr;
+        gap: 22px;
+        align-items: stretch;
+        margin-bottom: 70px;
+    }
+ 
+    .discount-img {
+        width: 100%;
+        height: 460px;
+        object-fit: cover;
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        transition: transform 0.5s;
+    }
+ 
+    .discount-img:hover { transform: scale(1.02); }
+ 
+    .discount-center {
+        background: white;
+        border-radius: 24px;
+        padding: 40px 30px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        transition: transform 0.4s;
+    }
+ 
+    body.dark .discount-center { background: #1e293b; }
+ 
+    .discount-center:hover { transform: scale(1.02); }
+ 
+    .discount-center h3 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+    }
+ 
+    .discount-center h3 span { color: var(--primary); }
+ 
+    .discount-center > p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 8px;
+    }
+ 
+    .timer-grid {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin: 24px 0 28px;
+    }
+ 
+    .timer-box {
+        background: var(--primary-light);
+        border-radius: 12px;
+        padding: 12px 14px;
+        min-width: 64px;
+        transition: transform 0.3s;
+    }
+ 
+    body.dark .timer-box { background: #064e3b; }
+ 
+    .timer-box:hover { transform: scale(1.08); }
+ 
+    .timer-number {
+        font-size: 22px;
+        font-weight: 800;
+        display: block;
+        color: var(--dark);
+    }
+ 
+    .timer-label {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 500;
+        text-transform: uppercase;
+    }
+ 
+    .timer-grid > span {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--muted);
+    }
+ 
+   
+    .deal-section {
+        background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+        padding: 70px 0;
+        margin-bottom: 0;
+        transition: background 0.4s;
+    }
+ 
+    body.dark .deal-section {
+        background: linear-gradient(180deg, #064e3b 0%, #0f172a 100%);
+    }
+ 
+    
+    .eco-section {
+        padding: 70px 0;
+        background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    }
+ 
+    body.dark .eco-section {
+        background: linear-gradient(135deg, #064e3b, #065f46);
+    }
+ 
+    .eco-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+ 
+    .eco-card {
+        background: white;
+        border-radius: 20px;
+        padding: 28px 20px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: all 0.4s;
+    }
+ 
+    body.dark .eco-card { background: #1e293b; }
+ 
+    .eco-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+ 
+    .eco-icon {
+        font-size: 32px;
+        margin-bottom: 12px;
+        display: inline-block;
+        transition: transform 0.4s;
+    }
+ 
+    .eco-card:hover .eco-icon {
+        transform: scale(1.2) rotate(8deg);
+    }
+ 
+    .eco-number {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 4px;
+    }
+ 
+    .eco-label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 500;
+    }
+ 
+    
+    .recipe-section {
+        padding: 80px 0;
+        background: white;
+    }
+ 
+    body.dark .recipe-section { background: #0f172a; }
+ 
+    .recipe-slider-wrapper {
+        overflow: hidden;
+        position: relative;
+    }
+ 
+    .recipe-track {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+ 
+    .recipe-page {
+        min-width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+ 
+    .recipe-card {
+        background: var(--bg);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+ 
+    body.dark .recipe-card { background: #1e293b; }
+ 
+    .recipe-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+    }
+ 
+    .recipe-img {
+        height: 180px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        transition: transform 0.6s;
+    }
+ 
+    .recipe-card:hover .recipe-img { transform: scale(1.08); }
+ 
+    .recipe-time {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        background: rgba(0,0,0,0.7);
+        color: white;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+ 
+    .recipe-body { padding: 20px; }
+ 
+    .recipe-body h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--dark);
+    }
+ 
+    .recipe-body p {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 16px;
+        line-height: 1.5;
+    }
+ 
+    .ingredient-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+ 
+    .ingredient-tag {
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+        transition: transform 0.3s;
+    }
+ 
+    body.dark .ingredient-tag {
+        background: #064e3b;
+        color: #34d399;
+    }
+ 
+    .ingredient-tag:hover { transform: scale(1.1); }
+ 
+   
+    .harvest-section {
+        padding: 80px 0;
+        background: var(--bg);
+    }
+ 
+    .harvest-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+ 
+    .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fee2e2;
+        color: #dc2626;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 50px;
+        animation: glow 2s ease-in-out infinite;
+    }
+ 
+    body.dark .live-badge {
+        background: #7f1d1d;
+        color: #fca5a5;
+    }
+ 
+    .live-dot {
+        width: 8px;
+        height: 8px;
+        background: #dc2626;
+        border-radius: 50%;
+        animation: pulse 1.4s infinite;
+    }
+ 
+    .harvest-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+    }
+ 
+    .harvest-card {
+        background: white;
+        border-radius: 18px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+ 
+    body.dark .harvest-card { background: #1e293b; }
+ 
+    .harvest-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: var(--shadow);
+    }
+ 
+    .harvest-time {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+    }
+ 
+    body.dark .harvest-time {
+        background: #064e3b;
+        color: #34d399;
+    }
+ 
+    .harvest-card img {
+        width: 100%;
+        height: 110px;
+        object-fit: contain;
+        margin: 10px 0 12px;
+        transition: transform 0.4s;
+    }
+ 
+    .harvest-card:hover img { transform: scale(1.1); }
+ 
+    .harvest-card h4 {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 4px;
+    }
+ 
+    .harvest-meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 14px;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+ 
+    .harvest-meta:hover {
+        color: var(--primary);
+    }
+ 
+    .harvest-meta i {
+        color: var(--primary);
+        margin-right: 4px;
+    }
+ 
+  
+    .farm-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        padding: 20px;
+    }
+ 
+    .farm-modal-overlay.active {
+        display: flex;
+    }
+ 
+    .farm-modal {
+        background: white;
+        border-radius: 20px;
+        padding: 28px 32px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        animation: scaleIn 0.3s ease;
+    }
+ 
+    body.dark .farm-modal {
+        background: #1e293b;
+        color: #e2e8f0;
+    }
+ 
+    .farm-modal h3 {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: var(--dark);
+    }
+ 
+    .farm-modal p {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+ 
+    .farm-modal .farm-detail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        margin-bottom: 8px;
+        color: var(--text);
+    }
+ 
+    .farm-modal .farm-detail i {
+        color: var(--primary);
+        width: 18px;
+    }
+ 
+    .farm-modal-close {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--muted);
+        transition: color 0.2s;
+    }
+ 
+    .farm-modal-close:hover { color: var(--primary); }
+ 
+    
+    .urgency-section {
+        padding: 70px 0;
+        background: white;
+    }
+ 
+    body.dark .urgency-section { background: #0f172a; }
+ 
+    .urgency-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+    }
+ 
+    .urgency-card {
+        background: var(--bg);
+        border-radius: 16px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        position: relative;
+        transition: all 0.4s;
+    }
+ 
+    body.dark .urgency-card { background: #1e293b; }
+ 
+    .urgency-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow);
+    }
+ 
+    .stock-bar {
+        height: 6px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        margin: 12px 0 8px;
+        overflow: hidden;
+    }
+ 
+    body.dark .stock-bar { background: #334155; }
+ 
+    .stock-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+ 
+    .stock-low { background: #ef4444; }
+    .stock-medium { background: #f59e0b; }
+    .stock-high { background: var(--primary); }
+ 
+    .stock-text { font-size: 12px; font-weight: 600; }
+    .stock-low-text { color: #ef4444; }
+    .stock-medium-text { color: #f59e0b; }
+    .stock-high-text { color: var(--primary); }
+ 
+    .urgency-countdown {
+        font-size: 13px;
+        font-weight: 700;
+        color: #dc2626;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+ 
+    body.dark .urgency-countdown { color: #fca5a5; }
+ 
+    .urgency-countdown i {
+        font-size: 12px;
+    }
+ 
+    
+    .basket-section {
+        padding: 80px 0;
+        background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    }
+ 
+    body.dark .basket-section {
+        background: linear-gradient(180deg, #064e3b 0%, #0f172a 100%);
+    }
+ 
+    .basket-builder {
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        transition: transform 0.4s;
+    }
+ 
+    body.dark .basket-builder { background: #1e293b; }
+ 
+    .basket-builder:hover { transform: scale(1.01); }
+ 
+    .basket-tabs {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+ 
+    .basket-tab {
+        padding: 10px 22px;
+        border-radius: 50px;
+        border: 1.5px solid var(--border);
+        background: transparent;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s;
+        color: var(--muted);
+    }
+ 
+    .basket-tab.active,
+    .basket-tab:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: scale(1.05);
+    }
+ 
+    .basket-items {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+ 
+    .basket-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--bg);
+        padding: 14px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+    }
+ 
+    body.dark .basket-item { background: #0f172a; }
+ 
+    .basket-item:hover {
+        transform: translateX(6px);
+        border-color: var(--primary);
+    }
+ 
+    .basket-item img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+ 
+    .basket-item-info h5 {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--dark);
+    }
+ 
+    .basket-item-info span {
+        font-size: 12px;
+        color: var(--muted);
+    }
+ 
+    .basket-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
+ 
+    .basket-total strong {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--dark);
+    }
+ 
+    /* Footer */
+    footer {
+        background: #0f172a;
+        padding: 70px 0 28px;
+        color: #e2e8f0;
+    }
+ 
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.3fr;
+        gap: 50px;
+        margin-bottom: 50px;
+    }
+ 
+    .footer-col .logo { color: white; margin-bottom: 6px; }
+    .footer-col .logo i { color: #34d399; }
+ 
+    .footer-col p {
+        color: #94a3b8;
+        margin-top: 16px;
+        font-size: 14px;
+        max-width: 290px;
+        line-height: 1.7;
+    }
+ 
+    .footer-col h4 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: white;
+        letter-spacing: 0.2px;
+    }
+ 
+    .footer-col ul li { margin-bottom: 11px; }
+ 
+    .footer-col ul li a {
+        color: #94a3b8;
+        font-size: 14px;
+        transition: all 0.25s ease;
+    }
+ 
+    .footer-col ul li a:hover {
+        color: #34d399;
+        padding-left: 6px;
+    }
+ 
+    .payment-methods {
+        display: flex;
+        gap: 16px;
+        font-size: 28px;
+        color: #94a3b8;
+        margin-top: 14px;
+    }
+ 
+    .payment-methods i {
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+ 
+    .payment-methods i:hover {
+        color: #34d399;
+        transform: scale(1.2);
+    }
+ 
+    .footer-bottom {
+        border-top: 1px solid #1e293b;
+        padding-top: 26px;
+        display: flex;
+        justify-content: space-between;
+        color: #64748b;
+        font-size: 13px;
+    }
+ 
+    @media (max-width: 1100px) {
+        .category-page { grid-template-columns: repeat(3, 1fr); }
+        .product-grid { grid-template-columns: repeat(3, 1fr); }
+        .hero-content h1 { font-size: 40px; }
+        .eco-grid, .urgency-grid, .basket-items, .harvest-grid { grid-template-columns: repeat(2, 1fr); }
+        .recipe-page { grid-template-columns: 1fr 1fr; }
+    }
+ 
+    @media (max-width: 900px) {
+        .hero-container,
+        .discount-section,
+        .footer-grid {
+            grid-template-columns: 1fr;
+        }
+        .hero-circle { width: 340px; height: 340px; }
+        .hero-circle img { width: 290px; height: 290px; }
+        .search-bar { display: none; }
+        .promo-banner {
+            flex-direction: column;
+            text-align: center;
+            padding: 40px 30px;
+            gap: 30px;
+        }
+        .promo-banner img { width: 280px; }
+        .discount-img { height: 280px; }
+        .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+ 
+    @media (max-width: 560px) {
+        .category-page { grid-template-columns: repeat(2, 1fr); }
+        .hero-content h1 { font-size: 32px; }
+        .section-title { font-size: 24px; }
+        .auth-buttons .btn { padding: 10px 16px; font-size: 13px; }
+        .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+        .eco-grid, .urgency-grid, .recipe-page, .basket-items, .harvest-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+ 
+
+<header>
+    <div class="container nav-container">
+        <a href="website.html" class="logo">
+            <i class="fa-solid fa-basket-shopping"></i> Grocery Shop
+        </a>
+ 
+        
+        <form class="search-bar" id="searchForm" onsubmit="return handleSearch(event)">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search for fresh items..." autocomplete="off">
+            <div class="search-results" id="searchResults"></div>
+        </form>
+ 
+        <div class="auth-buttons">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="cart.html" class="cart-btn" id="cartBtn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            
+            <a href="signup.html" class="btn btn-outline">Sign Up</a>
+            
+            <button type="button" class="btn btn-primary" id="logoutBtn" onclick="handleLogout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </div>
+</header>
+ 
+
+<section class="hero-section">
+    <div class="container hero-container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-truck-fast"></i> Free Delivery Over 60 tk
+            </div>
+            <h1>Grocery Delivered at your Doorstep <span>Fresh & Fast</span></h1>
+            <p>Get the freshest produce, dairy, and daily essentials delivered right to your door. Quality you can trust, speed you will love.</p>
+            <a href="allproduct.html" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-image-wrapper">
+            <div class="hero-circle">
+                <img src="https://assets.hvmag.com/2023/05/OGEHdqt0-Grocery-Stores.jpg" alt="Grocery Delivery">
+                <div class="floating-tag tag-1"><i class="fa-solid fa-check-circle" style="color:#059669;"></i> Fast Delivery</div>
+                <div class="floating-tag tag-2"><i class="fa-solid fa-leaf" style="color:#059669;"></i> 100% Organic</div>
+                <div class="floating-tag tag-3"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> Top Quality</div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<div class="container">
+ 
+    
+    <section>
+        <div class="section-header reveal">
+            <h2 class="section-title">Popular Categories</h2>
+            <div class="slider-controls">
+                <button class="slider-btn active" id="catPrev" title="Previous">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn" id="catNext" title="Next">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+ 
+        <div class="category-slider-wrapper">
+            <div class="category-track" id="categoryTrack">
+              
+                <div class="category-page">
+                    <a href="vegetables.html" class="category-card reveal reveal-delay-1">
+                        <img src="https://static.vecteezy.com/system/resources/previews/051/334/740/non_2x/assorted-fresh-vegetables-including-carrots-tomatoes-broccoli-eggplant-cabbage-and-zucchini-showcasing-vibrant-colors-and-healthy-produce-png.png" alt="Vegetables">
+                        <h4>Fresh Vegetables</h4>
+                    </a>
+                    <a href="Meatandfish.html" class="category-card reveal reveal-delay-2">
+                        <img src="https://i.chaldn.com/_mpimage/premium-perishables?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132312&q=best&v=1&m=400" alt="Meat & Fish">
+                        <h4>Meat & Fish</h4>
+                    </a>
+                    <a href="fruits.html" class="category-card reveal reveal-delay-3">
+                        <img src="https://giftall.s3.amazonaws.com/uploads/images/packages/package_623a045e296ee_1289583651.jpg" alt="Fresh Fruits">
+                        <h4>Fresh Fruits</h4>
+                    </a>
+                    <a href="Bervarage.html" class="category-card reveal reveal-delay-4">
+                        <img src="https://i.chaldn.com/_mpimage/soft-drinks?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D27882&q=best&v=1&m=400" alt="Beverages">
+                        <h4>Beverages</h4>
+                    </a>
+                    <a href="biscuits.html" class="category-card reveal reveal-delay-1">
+                        <img src="https://i.chaldn.com/_mpimage/cream-biscuits?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D116604&q=low&v=1&m=400" alt="Biscuits & Snacks">
+                        <h4>Biscuits & Snacks</h4>
+                    </a>
+                    <a href="grocery.html" class="category-card reveal reveal-delay-2">
+                        <img src="https://png.pngtree.com/png-clipart/20250103/original/pngtree-full-grocery-basket-with-assorted-items-png-image_19400735.png" alt="Grocery Items">
+                        <h4>Grocery Items</h4>
+                    </a>
+                </div>
+ 
+          
+                <div class="category-page">
+                    <a href="skincare.html" class="category-card">
+                        <img src="https://images.ctfassets.net/wlke2cbybljx/2YYQBbXfTrFfGqTBWminVs/112603d8b84ddd5482312d4624e7de0d/1x1_Skincare_Still_Life_2021_MCL.jpg?w=660&h=660&fit=fill&q=80&fm=jpg" alt="Skincare">
+                        <h4>Skincare</h4>
+                    </a>
+                    <a href="babyproduct.html" class="category-card">
+                        <img src="https://static-01.daraz.com.bd/p/55d8bcd7324f1f02f3c14104fd8843a7.jpg" alt="Baby Product">
+                        <h4>Baby Product</h4>
+                    </a>
+                   
+                    <div class="category-card" style="visibility:hidden;"></div>
+                    <div class="category-card" style="visibility:hidden;"></div>
+                    <div class="category-card" style="visibility:hidden;"></div>
+                    <div class="category-card" style="visibility:hidden;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    
+    <div class="promo-banner reveal">
+        <div class="promo-text">
+            <h3>Best Quality  Healthy</h3>
+            <h2>Fresh Grocery</h2>
+            <p>Order online and get your items delivered right to your doorstep with guaranteed freshness and care.</p>
+            <a href="allproduct.html" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <img src="images/image_16.png" alt="Fresh Produce Basket">
+    </div>
+ 
+    
+    <section>
+        <div class="section-header reveal">
+            <h2 class="section-title">Featured Products</h2>
+           
+            <a href="discount.html" style="font-size: 14px; color: var(--primary); font-weight: 600;">View All Products →</a>
+        </div>
+        <div class="product-grid" id="featuredProducts">
+            <div class="product-card reveal reveal-delay-1" data-name="Fresh Cauliflower">
+                <span class="badge-discount">10% Off</span>
+                <img src="images/fulkopi.webp" alt="Cauliflower">
+                <span class="product-cat">Vegetables</span>
+                <h3 class="product-title">Fresh Cauliflower</h3>
+                <p class="product-unit">1 kg</p>
+                <div class="product-bottom">
+                    <span class="price"> 20 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Fresh Cauliflower', 20.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-card reveal reveal-delay-2" data-name="Capsicum">
+                <span class="badge-discount">15% Off</span>
+                <img src="https://t3.ftcdn.net/jpg/00/70/43/10/360_F_70431052_ptCPVCUwNygylhQMzHjAGbN8akl8HEkx.jpg" alt="Capsicum">
+                <span class="product-cat">Vegetables</span>
+                <h3 class="product-title">Capsicum</h3>
+                <p class="product-unit">500g</p>
+                <div class="product-bottom">
+                    <span class="price"> 150 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Capsicum', 150.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-card reveal reveal-delay-3" data-name="Apple">
+                <span class="badge-discount">12% Off</span>
+                <img src="https://asthaghor.com/wp-content/uploads/2023/07/3fa287c717ff7a7102e6d872c68b5bda.jpg" alt="Apple">
+                <span class="product-cat">Fruits</span>
+                <h3 class="product-title">Apple</h3>
+                <p class="product-unit">1 kg</p>
+                <div class="product-bottom">
+                    <span class="price"> 300 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Apple', 300.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-card reveal reveal-delay-4" data-name="Pineapple">
+                <span class="badge-discount">8% Off</span>
+                <img src="https://cdn.metcash.media/image/upload/w_1500,h_1500,c_pad,b_auto/igashop/images/80050056.jpg" alt="Pineapple">
+                <span class="product-cat">Fruits</span>
+                <h3 class="product-title">Pineapple</h3>
+                <p class="product-unit">1 Pc</p>
+                <div class="product-bottom">
+                    <span class="price"> 25 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Pineapple', 25.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+   
+    <section class="discount-section reveal">
+        <img class="discount-img" src="images/chobi.png" alt="Shopper">
+        <div class="discount-center">
+            <h3>Summer <span>Discount</span></h3>
+            <p>Limited time offer  grab it before it's gone!</p>
+            <div class="timer-grid">
+                <div class="timer-box">
+                    <span class="timer-number" id="days">03</span>
+                    <span class="timer-label">Days</span>
+                </div>
+                <span>:</span>
+                <div class="timer-box">
+                    <span class="timer-number" id="hours">16</span>
+                    <span class="timer-label">Hours</span>
+                </div>
+                <span>:</span>
+                <div class="timer-box">
+                    <span class="timer-number" id="minutes">32</span>
+                    <span class="timer-label">Min</span>
+                </div>
+                <span>:</span>
+                <div class="timer-box">
+                    <span class="timer-number" id="seconds">56</span>
+                    <span class="timer-label">Sec</span>
+                </div>
+            </div>
+            <a href="discount.html" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <img class="discount-img" src="images/chobi1.png" alt="Cashier">
+    </section>
+</div>
+ 
+
+<div class="deal-section">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 36px;" class="reveal">
+            <h2 class="section-title">Deal of the Day</h2>
+            <p style="font-size: 15px; color: var(--muted); margin-top: 8px;">Exclusive discounts available for a limited time only.</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card reveal reveal-delay-1" data-name="Shampoo">
+                <span class="badge-discount">20% Off</span>
+                <img src="https://orientalbeautyxo.com/wp-content/uploads/2025/06/Head-Shoulders-Smooth-Silky-2-in-1-Anti-Dandruff-Shampoo-Conditioner.webp" alt="Shampoo">
+                <span class="product-cat">Personal Care</span>
+                <h3 class="product-title">Shampoo</h3>
+                <p class="product-unit">1 Bottle</p>
+                <div class="product-bottom">
+                    <span class="price">500 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Shampoo', 500.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-card reveal reveal-delay-2" data-name="Shampoo">
+                <span class="badge-discount">15% Off</span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVRRANiAm7T1OPCe6hHJ84Tkc_HJCSfUlIb8fx139Yf64kIhxMuRUOjDp-&s=10" alt="Shampoo">
+                <span class="product-cat">Personal Care</span>
+                <h3 class="product-title">Shampoo</h3>
+                <p class="product-unit">1 Bottle</p>
+                <div class="product-bottom">
+                    <span class="price">450 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Shampoo 2', 450.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-card reveal reveal-delay-3" data-name="Shampoo">
+                <span class="badge-discount">10% Off</span>
+                <img src="https://www.banglashoppers.com/media/catalog/product/cache/ae30f4ea59211f5f98bc8770ef22abc0/t/o/toning-revitalizing-shampoo-elvive-color-vive-violet-200-ml.jpg" alt="Shampoo">
+                <span class="product-cat">Personal Care</span>
+                <h3 class="product-title">Shampoo</h3>
+                <p class="product-unit">1 Bottle</p>
+                <div class="product-bottom">
+                    <span class="price">500 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Shampoo 3', 500.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-card reveal reveal-delay-4" data-name="Shampoo">
+                <span class="badge-discount">25% Off</span>
+                <img src="https://i.chaldn.com/_mpimage/sunsilk-shampoo-lusciously-thick-long-650-ml?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D135841&q=best&v=1" alt="Shampoo">
+                <span class="product-cat">Personal Care</span>
+                <h3 class="product-title">Shampoo</h3>
+                <p class="product-unit">1 Bottle</p>
+                <div class="product-bottom">
+                    <span class="price">380 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Sunsilk Shampoo', 380.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+ 
+
+<section class="eco-section">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 40px;" class="reveal">
+            <h2 class="section-title">Our Community Impact</h2>
+            <p style="font-size: 15px; color: var(--muted); margin-top: 8px;">Real numbers from real orders  updated live</p>
+        </div>
+        <div class="eco-grid">
+            <div class="eco-card reveal reveal-delay-1">
+                <div class="eco-icon">🌳</div>
+                <div class="eco-number" id="trees">0</div>
+                <div class="eco-label">Trees Saved Equivalent</div>
+            </div>
+            <div class="eco-card reveal reveal-delay-2">
+                <div class="eco-icon">♻️</div>
+                <div class="eco-number" id="plastic">0</div>
+                <div class="eco-label">kg Plastic Avoided</div>
+            </div>
+            <div class="eco-card reveal reveal-delay-3">
+                <div class="eco-icon">🚚</div>
+                <div class="eco-number" id="deliveries">0</div>
+                <div class="eco-label">Green Deliveries</div>
+            </div>
+            <div class="eco-card reveal reveal-delay-4">
+                <div class="eco-icon">👨‍🌾</div>
+                <div class="eco-number" id="farmers">0</div>
+                <div class="eco-label">Local Farmers Supported</div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+
+<section class="recipe-section">
+    <div class="container">
+        <div class="section-header reveal" style="margin-bottom: 40px;">
+            <div>
+                <h2 class="section-title">Shoppable Recipes</h2>
+                <p style="font-size: 15px; color: var(--muted); margin-top: 8px;">Click “Add All Ingredients” and fill your cart in one go</p>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn active" id="recipePrev" title="Previous">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn" id="recipeNext" title="Next">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+ 
+        <div class="recipe-slider-wrapper">
+            <div class="recipe-track" id="recipeTrack">
+                
+                <div class="recipe-page">
+                    <div class="recipe-card reveal reveal-delay-1">
+                        <div class="recipe-img" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600');">
+                            <span class="recipe-time"><i class="fa-regular fa-clock"></i> 25 min</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Fresh Garden Salad</h3>
+                            <p>Crispy veggies with homemade lemon dressing  perfect for summer.</p>
+                            <div class="ingredient-tags">
+                                <span class="ingredient-tag">Lettuce</span>
+                                <span class="ingredient-tag">Tomato</span>
+                                <span class="ingredient-tag">Cucumber</span>
+                                <span class="ingredient-tag">Onion</span>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%; font-size:13px;" onclick="addRecipeToCart(this, 'Fresh Garden Salad', 8.50)">Add All Ingredients</button>
+                        </div>
+                    </div>
+                    <div class="recipe-card reveal reveal-delay-2">
+                        <div class="recipe-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600');">
+                            <span class="recipe-time"><i class="fa-regular fa-clock"></i> 40 min</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Chicken Stir Fry</h3>
+                            <p>Quick protein packed dinner with colorful seasonal vegetables.</p>
+                            <div class="ingredient-tags">
+                                <span class="ingredient-tag">Chicken</span>
+                                <span class="ingredient-tag">Capsicum</span>
+                                <span class="ingredient-tag">Broccoli</span>
+                                <span class="ingredient-tag">Garlic</span>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%; font-size:13px;" onclick="addRecipeToCart(this, 'Chicken Stir Fry', 12.00)">Add All Ingredients</button>
+                        </div>
+                    </div>
+                    <div class="recipe-card reveal reveal-delay-3">
+                        <div class="recipe-img" style="background-image: url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600');">
+                            <span class="recipe-time"><i class="fa-regular fa-clock"></i> 15 min</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Tropical Fruit Bowl</h3>
+                            <p>Refreshing mix of pineapple, apple & seasonal fruits.</p>
+                            <div class="ingredient-tags">
+                                <span class="ingredient-tag">Pineapple</span>
+                                <span class="ingredient-tag">Apple</span>
+                                <span class="ingredient-tag">Banana</span>
+                                <span class="ingredient-tag">Mint</span>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%; font-size:13px;" onclick="addRecipeToCart(this, 'Tropical Fruit Bowl', 7.50)">Add All Ingredients</button>
+                        </div>
+                    </div>
+                </div>
+ 
+                
+                <div class="recipe-page">
+                    <div class="recipe-card">
+                        <div class="recipe-img" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600');">
+                            <span class="recipe-time"><i class="fa-regular fa-clock"></i> 20 min</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Veggie Buddha Bowl</h3>
+                            <p>Nutritious bowl with quinoa, roasted veggies and tahini drizzle.</p>
+                            <div class="ingredient-tags">
+                                <span class="ingredient-tag">Quinoa</span>
+                                <span class="ingredient-tag">Chickpeas</span>
+                                <span class="ingredient-tag">Avocado</span>
+                                <span class="ingredient-tag">Spinach</span>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%; font-size:13px;" onclick="addRecipeToCart(this, 'Veggie Buddha Bowl', 9.80)">Add All Ingredients</button>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-img" style="background-image: url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600');">
+                            <span class="recipe-time"><i class="fa-regular fa-clock"></i> 35 min</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Spicy Beef Tacos</h3>
+                            <p>Flavor-packed tacos with fresh salsa and creamy guacamole.</p>
+                            <div class="ingredient-tags">
+                                <span class="ingredient-tag">Beef</span>
+                                <span class="ingredient-tag">Tortilla</span>
+                                <span class="ingredient-tag">Tomato</span>
+                                <span class="ingredient-tag">Onion</span>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%; font-size:13px;" onclick="addRecipeToCart(this, 'Spicy Beef Tacos', 11.50)">Add All Ingredients</button>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-img" style="background-image: url('https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600');">
+                            <span class="recipe-time"><i class="fa-regular fa-clock"></i> 18 min</span>
+                        </div>
+                        <div class="recipe-body">
+                            <h3>Berry Smoothie Bowl</h3>
+                            <p>Antioxidant-rich breakfast bowl topped with fresh berries & seeds.</p>
+                            <div class="ingredient-tags">
+                                <span class="ingredient-tag">Banana</span>
+                                <span class="ingredient-tag">Blueberry</span>
+                                <span class="ingredient-tag">Yogurt</span>
+                                <span class="ingredient-tag">Honey</span>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%; font-size:13px;" onclick="addRecipeToCart(this, 'Berry Smoothie Bowl', 6.90)">Add All Ingredients</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+
+<section class="harvest-section">
+    <div class="container">
+        <div class="harvest-header reveal">
+            <div>
+                <h2 class="section-title">Live Harvest Feed</h2>
+                <p style="font-size: 15px; color: var(--muted); margin-top: 6px;">Just harvested from partner farms  updated every few minutes</p>
+            </div>
+            <div class="live-badge">
+                <span class="live-dot"></span> LIVE
+            </div>
+        </div>
+ 
+        <div class="harvest-grid">
+            <div class="harvest-card reveal reveal-delay-1">
+                <span class="harvest-time">12 min ago</span>
+                <img src="images/fulkopi.webp" alt="Cauliflower">
+                <h4>Fresh Cauliflower</h4>
+                <div class="harvest-meta" onclick="showFarm('Gazipur Farm', 'Gazipur, Bangladesh', 'Organic cauliflower, pesticide-free, harvested this morning.', '👨‍🌾 Rahman Family Farm')">
+                    <i class="fa-solid fa-location-dot"></i> Gazipur Farm
+                </div>
+                <button class="btn-add" style="width:100%;" onclick="addToCart(this, 'Fresh Cauliflower', 2.00)">Add to Cart</button>
+            </div>
+ 
+            <div class="harvest-card reveal reveal-delay-2">
+                <span class="harvest-time">28 min ago</span>
+                <img src="https://t3.ftcdn.net/jpg/00/70/43/10/360_F_70431052_ptCPVCUwNygylhQMzHjAGbN8akl8HEkx.jpg" alt="Capsicum">
+                <h4>Green Capsicum</h4>
+                <div class="harvest-meta" onclick="showFarm('Savar Organic', 'Savar, Dhaka', 'Fresh green capsicum grown with natural compost.', '🌱 Green Valley Organics')">
+                    <i class="fa-solid fa-location-dot"></i> Savar Organic
+                </div>
+                <button class="btn-add" style="width:100%;" onclick="addToCart(this, 'Green Capsicum', 1.50)">Add to Cart</button>
+            </div>
+ 
+            <div class="harvest-card reveal reveal-delay-3">
+                <span class="harvest-time">45 min ago</span>
+                <img src="https://asthaghor.com/wp-content/uploads/2023/07/3fa287c717ff7a7102e6d872c68b5bda.jpg" alt="Apple">
+                <h4>Royal Gala Apple</h4>
+                <div class="harvest-meta" onclick="showFarm('Rangpur Orchard', 'Rangpur, Bangladesh', 'Sweet Royal Gala apples from highland orchards.', '🍎 North Bengal Orchards')">
+                    <i class="fa-solid fa-location-dot"></i> Rangpur Orchard
+                </div>
+                <button class="btn-add" style="width:100%;" onclick="addToCart(this, 'Royal Gala Apple', 3.00)">Add to Cart</button>
+            </div>
+ 
+            <div class="harvest-card reveal reveal-delay-4">
+                <span class="harvest-time">1 hr ago</span>
+                <img src="https://cdn.metcash.media/image/upload/w_1500,h_1500,c_pad,b_auto/igashop/images/80050056.jpg" alt="Pineapple">
+                <h4>Sweet Pineapple</h4>
+                <div class="harvest-meta" onclick="showFarm('Madhupur Farm', 'Madhupur, Tangail', 'Juicy sweet pineapples, hand-picked at peak ripeness.', '🍍 Tangail Tropical Farms')">
+                    <i class="fa-solid fa-location-dot"></i> Madhupur Farm
+                </div>
+                <button class="btn-add" style="width:100%;" onclick="addToCart(this, 'Sweet Pineapple', 2.50)">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+
+<div class="farm-modal-overlay" id="farmModal">
+    <div class="farm-modal">
+        <button class="farm-modal-close" onclick="closeFarmModal()">&times;</button>
+        <h3 id="farmName">Farm Name</h3>
+        <div class="farm-detail"><i class="fa-solid fa-location-dot"></i> <span id="farmLocation">Location</span></div>
+        <div class="farm-detail"><i class="fa-solid fa-leaf"></i> <span id="farmOwner">Owner</span></div>
+        <p id="farmDesc">Description</p>
+        <button class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="closeFarmModal()">Close</button>
+    </div>
+</div>
+ 
+
+<section class="urgency-section">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 40px;" class="reveal">
+            <h2 class="section-title">Almost Gone  Grab Fast</h2>
+            <p style="font-size: 15px; color: var(--muted); margin-top: 8px;">Real-time stock levels + live countdown. Once it’s gone, it’s gone.</p>
+        </div>
+        <div class="urgency-grid">
+            <div class="urgency-card reveal reveal-delay-1">
+                <img src="images/fulkopi.webp" alt="Cauliflower" style="width:100%; height:100px; object-fit:contain; margin-bottom:10px;">
+                <h4 style="font-size:14px; font-weight:700; color:var(--dark);">Fresh Cauliflower</h4>
+                <div class="stock-bar"><div class="stock-fill stock-low" style="width:18%"></div></div>
+                <div class="stock-text stock-low-text">Only 7 left</div>
+                <div class="urgency-countdown" data-end-minutes="45">
+                    <i class="fa-regular fa-clock"></i> <span class="cd-text">Ends in 00:45:00</span>
+                </div>
+                <div class="product-bottom" style="margin-top:12px;">
+                    <span class="price">20 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Fresh Cauliflower', 2.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="urgency-card reveal reveal-delay-2">
+                <img src="https://t3.ftcdn.net/jpg/00/70/43/10/360_F_70431052_ptCPVCUwNygylhQMzHjAGbN8akl8HEkx.jpg" alt="Capsicum" style="width:100%; height:100px; object-fit:contain; margin-bottom:10px;">
+                <h4 style="font-size:14px; font-weight:700; color:var(--dark);">Capsicum</h4>
+                <div class="stock-bar"><div class="stock-fill stock-medium" style="width:45%"></div></div>
+                <div class="stock-text stock-medium-text">22 left</div>
+                <div class="urgency-countdown" data-end-minutes="90">
+                    <i class="fa-regular fa-clock"></i> <span class="cd-text">Ends in 01:30:00</span>
+                </div>
+                <div class="product-bottom" style="margin-top:12px;">
+                    <span class="price">150 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Capsicum', 150.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="urgency-card reveal reveal-delay-3">
+                <img src="https://asthaghor.com/wp-content/uploads/2023/07/3fa287c717ff7a7102e6d872c68b5bda.jpg" alt="Apple" style="width:100%; height:100px; object-fit:contain; margin-bottom:10px;">
+                <h4 style="font-size:14px; font-weight:700; color:var(--dark);">Apple</h4>
+                <div class="stock-bar"><div class="stock-fill stock-high" style="width:78%"></div></div>
+                <div class="stock-text stock-high-text">In Stock</div>
+                <div class="urgency-countdown" data-end-minutes="180">
+                    <i class="fa-regular fa-clock"></i> <span class="cd-text">Ends in 03:00:00</span>
+                </div>
+                <div class="product-bottom" style="margin-top:12px;">
+                    <span class="price">300 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Apple', 300.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="urgency-card reveal reveal-delay-4">
+                <img src="https://cdn.metcash.media/image/upload/w_1500,h_1500,c_pad,b_auto/igashop/images/80050056.jpg" alt="Pineapple" style="width:100%; height:100px; object-fit:contain; margin-bottom:10px;">
+                <h4 style="font-size:14px; font-weight:700; color:var(--dark);">Pineapple</h4>
+                <div class="stock-bar"><div class="stock-fill stock-low" style="width:12%"></div></div>
+                <div class="stock-text stock-low-text">Only 4 left</div>
+                <div class="urgency-countdown" data-end-minutes="30">
+                    <i class="fa-regular fa-clock"></i> <span class="cd-text">Ends in 00:30:00</span>
+                </div>
+                <div class="product-bottom" style="margin-top:12px;">
+                    <span class="price">250 tk</span>
+                    <button class="btn-add" onclick="addToCart(this, 'Pineapple', 250.00)">Add <i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+
+<section class="basket-section">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 40px;" class="reveal">
+            <h2 class="section-title">Smart Basket Builder</h2>
+            <p style="font-size: 15px; color: var(--muted); margin-top: 8px;">Choose a lifestyle → get a ready-made weekly basket</p>
+        </div>
+        <div class="basket-builder reveal">
+            <div class="basket-tabs">
+                <button class="basket-tab active" onclick="switchBasket(this, 'family')">Family Weekly</button>
+                <button class="basket-tab" onclick="switchBasket(this, 'fitness')">Fitness Pack</button>
+                <button class="basket-tab" onclick="switchBasket(this, 'vegan')">Vegan Essentials</button>
+                <button class="basket-tab" onclick="switchBasket(this, 'budget')">Budget Saver</button>
+            </div>
+            <div class="basket-items" id="basketItems"></div>
+            <div class="basket-total">
+                <div>
+                    <span style="font-size:13px; color:var(--muted);">Estimated Total</span><br>
+                    <strong id="basketTotal">2850 tk</strong>
+                </div>
+                <button class="btn btn-primary" onclick="addEntireBasket()">Add Entire Basket</button>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="website.html" class="logo">
+                    <i class="fa-solid fa-basket-shopping"></i> Grocery Shop
+                </a>
+                <p>Conveniently shopping for your weekly groceries online. Fresh produce, daily essentials, and more — delivered fast.</p>
+            </div>
+            <div class="footer-col">
+                <h4>About Shop</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">News & Blog</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>For Business</h4>
+                <ul>
+                    <li><a href="#">Corporate Orders</a></li>
+                    <li><a href="#">Become a Partner</a></li>
+                </ul>
+                <h4 style="margin-top: 26px;">Payment Methods</h4>
+                <div class="payment-methods">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Grocery Shop. All rights reserved.</span>
+            <span>support@groceryshop.com</span>
+        </div>
+    </div>
+</footer>
+ 
+<script>
+    
+    function getCart() {
+        return JSON.parse(localStorage.getItem('groceryCart') || '[]');
+    }
+ 
+    function saveCart(cart) {
+        localStorage.setItem('groceryCart', JSON.stringify(cart));
+        updateCartCount();
+    }
+ 
+    function updateCartCount() {
+        const cart = getCart();
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById('cartCount').textContent = totalItems;
+    }
+ 
+    function addToCart(btn, name, price) {
+        let cart = getCart();
+        const existing = cart.find(item => item.name === name);
+ 
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ name, price, qty: 1 });
+        }
+ 
+        saveCart(cart);
+ 
+        
+        const cartBtn = document.getElementById('cartBtn');
+        cartBtn.classList.remove('bounce');
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add('bounce');
+ 
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Added';
+        btn.style.background = 'var(--primary)';
+        btn.style.color = 'white';
+        btn.style.borderColor = 'var(--primary)';
+ 
+        setTimeout(() => {
+            btn.innerHTML = original;
+            btn.style.background = 'transparent';
+            btn.style.color = 'var(--primary)';
+            btn.style.borderColor = 'var(--primary)';
+        }, 1100);
+    }
+ 
+    
+    function addRecipeToCart(btn, name, price) {
+        addToCart(btn, name, price);
+    }
+ 
+    
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const icon = themeToggle.querySelector('i');
+        if (document.body.classList.contains('dark')) {
+            icon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            icon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+ 
+   
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+    }
+ 
+  
+    function updateTimer() {
+        const now = new Date();
+        const end = new Date();
+        end.setDate(end.getDate() + 4);
+        end.setHours(23, 59, 59);
+ 
+        const diff = end - now;
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+ 
+        document.getElementById('days').textContent = String(d).padStart(2, '0');
+        document.getElementById('hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+ 
+    
+    function animateCounter(id, target, duration = 2000) {
+        const el = document.getElementById(id);
+        let start = 0;
+        const step = target / (duration / 16);
+        const timer = setInterval(() => {
+            start += step;
+            if (start >= target) {
+                el.textContent = Math.floor(target).toLocaleString();
+                clearInterval(timer);
+            } else {
+                el.textContent = Math.floor(start).toLocaleString();
+            }
+        }, 16);
+    }
+ 
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter('trees', 2847);
+                animateCounter('plastic', 15620);
+                animateCounter('deliveries', 48290);
+                animateCounter('farmers', 186);
+                observer.disconnect();
+            }
+        });
+    }, { threshold: 0.3 });
+    observer.observe(document.querySelector('.eco-section'));
+ 
+   
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => revealObserver.observe(el));
+ 
+    
+    let currentCatPage = 0;
+    const totalCatPages = 2;
+    const track = document.getElementById('categoryTrack');
+    const prevBtn = document.getElementById('catPrev');
+    const nextBtn = document.getElementById('catNext');
+ 
+    function updateCategorySlider() {
+        track.style.transform = `translateX(-${currentCatPage * 100}%)`;
+        prevBtn.classList.toggle('active', currentCatPage === 0);
+        nextBtn.classList.toggle('active', currentCatPage === 1);
+    }
+ 
+    prevBtn.addEventListener('click', () => {
+        if (currentCatPage > 0) {
+            currentCatPage--;
+            updateCategorySlider();
+        }
+    });
+ 
+    nextBtn.addEventListener('click', () => {
+        if (currentCatPage < totalCatPages - 1) {
+            currentCatPage++;
+            updateCategorySlider();
+        }
+    });
+ 
+    
+    let currentRecipePage = 0;
+    const totalRecipePages = 2;
+    const recipeTrack = document.getElementById('recipeTrack');
+    const recipePrevBtn = document.getElementById('recipePrev');
+    const recipeNextBtn = document.getElementById('recipeNext');
+ 
+    function updateRecipeSlider() {
+        recipeTrack.style.transform = `translateX(-${currentRecipePage * 100}%)`;
+        recipePrevBtn.classList.toggle('active', currentRecipePage === 0);
+        recipeNextBtn.classList.toggle('active', currentRecipePage === 1);
+    }
+ 
+    recipePrevBtn.addEventListener('click', () => {
+        if (currentRecipePage > 0) {
+            currentRecipePage--;
+            updateRecipeSlider();
+        }
+    });
+ 
+    recipeNextBtn.addEventListener('click', () => {
+        if (currentRecipePage < totalRecipePages - 1) {
+            currentRecipePage++;
+            updateRecipeSlider();
+        }
+    });
+ 
+   
+    function showFarm(name, location, desc, owner) {
+        document.getElementById('farmName').textContent = name;
+        document.getElementById('farmLocation').textContent = location;
+        document.getElementById('farmDesc').textContent = desc;
+        document.getElementById('farmOwner').textContent = owner;
+        document.getElementById('farmModal').classList.add('active');
+    }
+ 
+    function closeFarmModal() {
+        document.getElementById('farmModal').classList.remove('active');
+    }
+ 
+    document.getElementById('farmModal').addEventListener('click', (e) => {
+        if (e.target.id === 'farmModal') closeFarmModal();
+    });
+ 
+ 
+    function initUrgencyCountdowns() {
+        const items = document.querySelectorAll('.urgency-countdown');
+        items.forEach(el => {
+            const minutes = parseInt(el.getAttribute('data-end-minutes'), 10);
+            const endTime = Date.now() + minutes * 60 * 1000;
+            el._endTime = endTime;
+        });
+ 
+        function tick() {
+            items.forEach(el => {
+                const remaining = el._endTime - Date.now();
+                const textEl = el.querySelector('.cd-text');
+                if (remaining <= 0) {
+                    textEl.textContent = 'Ended';
+                    return;
+                }
+                const h = Math.floor(remaining / 3600000);
+                const m = Math.floor((remaining % 3600000) / 60000);
+                const s = Math.floor((remaining % 60000) / 1000);
+                textEl.textContent = `Ends in ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            });
+        }
+        tick();
+        setInterval(tick, 1000);
+    }
+    initUrgencyCountdowns();
+ 
+    const products = [
+        { name: "Fresh Cauliflower", price: "$2.00", img: "images/fulkopi.webp", page: "vegetables.html" },
+        { name: "Capsicum", price: "150 tk", img: "https://t3.ftcdn.net/jpg/00/70/43/10/360_F_70431052_ptCPVCUwNygylhQMzHjAGbN8akl8HEkx.jpg", page: "vegetables.html" },
+        { name: "Apple", price: "300 tk", img: "https://asthaghor.com/wp-content/uploads/2023/07/3fa287c717ff7a7102e6d872c68b5bda.jpg", page: "fruits.html" },
+        { name: "Pineapple", price: "250 tk", img: "https://cdn.metcash.media/image/upload/w_1500,h_1500,c_pad,b_auto/igashop/images/80050056.jpg", page: "fruits.html" },
+        { name: "Shampoo", price: "500 tk", img: "https://orientalbeautyxo.com/wp-content/uploads/2025/06/Head-Shoulders-Smooth-Silky-2-in-1-Anti-Dandruff-Shampoo-Conditioner.webp", page: "skincare.html" }
+    ];
+ 
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+ 
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        if (query.length < 1) {
+            searchResults.style.display = 'none';
+            return;
+        }
+ 
+        const matches = products.filter(p => p.name.toLowerCase().includes(query));
+        if (matches.length === 0) {
+            searchResults.innerHTML = '<div class="search-result-item"><span>No products found</span></div>';
+        } else {
+            searchResults.innerHTML = matches.map(p => `
+                <div class="search-result-item" onclick="window.location.href='${p.page}'">
+                    <img src="${p.img}" alt="${p.name}">
+                    <span>${p.name} — ${p.price}</span>
+                </div>
+            `).join('');
+        }
+        searchResults.style.display = 'block';
+    });
+ 
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-bar')) {
+            searchResults.style.display = 'none';
+        }
+    });
+ 
+    function handleSearch(e) {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (query) {
+            window.location.href = `allproduct.html?search=${encodeURIComponent(query)}`;
+        }
+        return false;
+    }
+ 
+   
+    const baskets = {
+        family: {
+            items: [
+                { name: 'Rice 5kg', price: 850, img: 'https://png.pngtree.com/png-clipart/20250103/original/pngtree-full-grocery-basket-with-assorted-items-png-image_19400735.png' },
+                { name: 'Chicken 1kg', price: 600, img: 'https://i.chaldn.com/_mpimage/premium-perishables?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132312&q=best&v=1&m=400' },
+                { name: 'Vegetables Mix', price: 550, img: 'https://static.vecteezy.com/system/resources/previews/051/334/740/non_2x/assorted-fresh-vegetables-including-carrots-tomatoes-broccoli-eggplant-cabbage-and-zucchini-showcasing-vibrant-colors-and-healthy-produce-png.png' },
+                { name: 'Milk 2L', price: 350, img: 'https://i.chaldn.com/_mpimage/soft-drinks?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D27882&q=best&v=1&m=400' }
+            ],
+            total: '2350 tk'
+        },
+        fitness: {
+            items: [
+                { name: 'Eggs (12)', price: 320, img: 'https://png.pngtree.com/png-clipart/20250103/original/pngtree-full-grocery-basket-with-assorted-items-png-image_19400735.png' },
+                { name: 'Chicken Breast', price: 700, img: 'https://i.chaldn.com/_mpimage/premium-perishables?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132312&q=best&v=1&m=400' },
+                { name: 'Spinach & Kale', price: 280, img: 'https://static.vecteezy.com/system/resources/previews/051/334/740/non_2x/assorted-fresh-vegetables-including-carrots-tomatoes-broccoli-eggplant-cabbage-and-zucchini-showcasing-vibrant-colors-and-healthy-produce-png.png' },
+                { name: 'Greek Yogurt', price: 450, img: 'https://i.chaldn.com/_mpimage/soft-drinks?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D27882&q=best&v=1&m=400' }
+            ],
+            total: '1750 tk'
+        },
+        vegan: {
+            items: [
+                { name: 'Tofu 400g', price: 380, img: 'https://png.pngtree.com/png-clipart/20250103/original/pngtree-full-grocery-basket-with-assorted-items-png-image_19400735.png' },
+                { name: 'Mixed Beans', price: 290, img: 'https://i.chaldn.com/_mpimage/premium-perishables?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132312&q=best&v=1&m=400' },
+                { name: 'Avocado (3)', price: 420, img: 'https://static.vecteezy.com/system/resources/previews/051/334/740/non_2x/assorted-fresh-vegetables-including-carrots-tomatoes-broccoli-eggplant-cabbage-and-zucchini-showcasing-vibrant-colors-and-healthy-produce-png.png' },
+                { name: 'Almond Milk', price: 360, img: 'https://i.chaldn.com/_mpimage/soft-drinks?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D27882&q=best&v=1&m=400' }
+            ],
+            total: '1450 tk'
+        },
+        budget: {
+            items: [
+                { name: 'Potato 2kg', price: 80, img: 'https://png.pngtree.com/png-clipart/20250103/original/pngtree-full-grocery-basket-with-assorted-items-png-image_19400735.png' },
+                { name: 'Onion 1kg', price: 20, img: 'https://i.chaldn.com/_mpimage/premium-perishables?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132312&q=best&v=1&m=400' },
+                { name: 'Lentils 1kg', price: 240, img: 'https://static.vecteezy.com/system/resources/previews/051/334/740/non_2x/assorted-fresh-vegetables-including-carrots-tomatoes-broccoli-eggplant-cabbage-and-zucchini-showcasing-vibrant-colors-and-healthy-produce-png.png' },
+                { name: 'Eggs (6)', price: 60 , img: 'https://i.chaldn.com/_mpimage/soft-drinks?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D27882&q=best&v=1&m=400' }
+            ],
+            total: '400 tk'
+        }
+    };
+ 
+    let currentBasketType = 'family';
+ 
+    function switchBasket(btn, type) {
+        document.querySelectorAll('.basket-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        currentBasketType = type;
+        const data = baskets[type];
+        const container = document.getElementById('basketItems');
+        container.innerHTML = data.items.map(item => `
+            <div class="basket-item">
+                <img src="${item.img}" alt="${item.name}">
+                <div class="basket-item-info">
+                    <h5>${item.name}</h5>
+                    <span>$${item.price.toFixed(2)}</span>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('basketTotal').textContent = data.total;
+    }
+ 
+    function addEntireBasket() {
+        const data = baskets[currentBasketType];
+        data.items.forEach(item => {
+            let cart = getCart();
+            const existing = cart.find(c => c.name === item.name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name: item.name, price: item.price, qty: 1 });
+            }
+            saveCart(cart);
+        });
+ 
+        
+        const cartBtn = document.getElementById('cartBtn');
+        cartBtn.classList.remove('bounce');
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add('bounce');
+ 
+        alert('Entire basket added to cart!');
+    }
+ 
+    switchBasket(document.querySelector('.basket-tab'), 'family');
+ 
+    
+    updateCartCount();
+ 
+   
+    function handleLogout() {
+        
+        localStorage.removeItem('groceryCart');
+        updateCartCount();
+ 
+        
+        window.location.replace('login.html');
+    }
+</script>
+ 
+</body>
+</html>
